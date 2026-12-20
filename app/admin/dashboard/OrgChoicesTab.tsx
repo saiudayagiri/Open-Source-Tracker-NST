@@ -70,9 +70,9 @@ export default function OrgChoicesTab() {
   }, [report]);
   const inGroup = useCallback((p: { campus?: string; year?: string }) => (!campus || (p.campus ?? 'none') === campus) && (!year || (p.year ?? 'none') === year), [campus, year]);
   const group = useMemo(() => students.filter(inGroup), [students, inGroup]);
-  const campuses = useMemo(() => [...new Set(students.map((p) => p.campus).filter((c): c is string => !!c))].sort(), [students]);
+  const campuses = useMemo(() => [...new Set(students.map((p) => p.campus).filter((c): c is string => !!c))].sort((a, b) => a.localeCompare(b)), [students]);
   // All four years are always offered, even when the roster has nobody in one of them yet.
-  const years = useMemo(() => [...new Set(['1st year', '2nd year', '3rd year', '4th year', ...students.map((p) => p.year).filter((y): y is string => !!y)])].sort(), [students]);
+  const years = useMemo(() => [...new Set(['1st year', '2nd year', '3rd year', '4th year', ...students.map((p) => p.year).filter((y): y is string => !!y)])].sort((a, b) => a.localeCompare(b)), [students]);
   // The organisations table counts only the students in the chosen campus and year.
   const orgs = useMemo(() => {
     const logins = new Set(group.map((p) => p.github.toLowerCase()));
