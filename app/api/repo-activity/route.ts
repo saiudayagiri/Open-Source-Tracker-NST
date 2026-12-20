@@ -345,7 +345,7 @@ export async function GET(request: Request) {
       const c = contributorMap.get(login);
       return !c || c.isMaintainer || c.isBot;
     };
-    const months = [...new Set([...monthlyCounts.keys(), ...monthlyAuthors.keys()])].sort();
+    const months = [...new Set([...monthlyCounts.keys(), ...monthlyAuthors.keys()])].sort((a, b) => a.localeCompare(b));
     const monthly = months.map((month) => {
       const authors = monthlyAuthors.get(month) ?? new Set<string>();
       const counts = monthlyCounts.get(month) ?? { opened: 0, merged: 0, issues: 0 };
