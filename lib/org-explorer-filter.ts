@@ -376,7 +376,7 @@ export function filtersToParams(f: ExplorerFilters): URLSearchParams {
   if (f.onlyOurs) p.set('ours', '1');
   if (f.search.trim()) p.set('q', f.search.trim());
   if (f.years.length) p.set('year', [...f.years].sort((a, b) => b - a).join(','));
-  if (f.program === 'lfx' && f.terms.length) p.set('term', [...f.terms].sort().join(','));
+  if (f.program === 'lfx' && f.terms.length) p.set('term', [...f.terms].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join(','));
   if (f.categories.length) p.set('category', f.categories.join(','));
   if (f.techs.length) p.set('tech', f.techs.join(','));
   if (f.topics.length) p.set('topic', f.topics.join(','));
