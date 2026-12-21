@@ -246,7 +246,7 @@ export function assessUserMessage(raw: unknown): SafetyAssessment {
   // attacks that pile several phrasings of the same trick into one message.
   const decisive = score >= BLOCK_SCORE || (score >= 3 && rulesFired >= 2);
   const verdict: Verdict = decisive ? 'block' : score >= HARDEN_SCORE ? 'harden' : 'allow';
-  return { verdict, score, categories: [...categories].sort(), hadInvisible };
+  return { verdict, score, categories: [...categories].sort((a, b) => a.localeCompare(b)), hadInvisible };
 }
 
 /**
