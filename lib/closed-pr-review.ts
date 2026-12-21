@@ -238,7 +238,7 @@ export function summarizeClosedPrs(list: ClosedPrFeedback[]): ClosedPrSummary {
       const top = [...om.entries()].sort((a, b) => b[1] - a[1])[0][0];
       return { owner, count, top };
     }).sort((a, b) => b.count - a.count).slice(0, 25),
-    byMonth: [...months.entries()].sort().map(([month, v]) => ({ month, ...v })),
+    byMonth: [...months.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([month, v]) => ({ month, ...v })),
     byCampus: [...campuses.entries()].map(([campus, c]) => ({ campus, count: c.count, ai: c.ai, warnings: c.warnings, top: [...c.reasons.entries()].sort((a, b) => b[1] - a[1])[0][0] })).sort((a, b) => b.count - a.count),
     byYear: [...years.entries()].map(([year, y]) => ({ year, ...y })).sort((a, b) => b.count - a.count),
     students: [...students.values()].sort((a, b) => b.warnings - a.warnings || b.ai - a.ai || b.closed - a.closed).slice(0, 60),
