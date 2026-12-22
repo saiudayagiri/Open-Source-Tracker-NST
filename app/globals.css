@@ -468,15 +468,17 @@ html.lenis, html.lenis body {
   scrollbar-color: var(--color-line-strong) transparent;
 
   @supports not (scrollbar-width: thin) {
-    &::-webkit-scrollbar {
-      width: 6px;
-    }
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    &::-webkit-scrollbar-thumb {
-      background-color: var(--color-line-strong);
-      border-radius: 9999px;
+    & {
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: var(--color-line-strong);
+        border-radius: 9999px;
+      }
     }
   }
 }
