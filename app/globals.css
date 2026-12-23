@@ -490,20 +490,22 @@ html.lenis, html.lenis body {
   scrollbar-color: var(--color-line-heavy) transparent;
 
   @supports not (scrollbar-width: auto) {
-    &::-webkit-scrollbar {
-      width: 12px;
-    }
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    &::-webkit-scrollbar-thumb {
-      background-color: var(--color-line-heavy);
-      background-clip: content-box;
-      border: 3px solid transparent;
-      border-radius: 9999px;
-    }
-    &:hover::-webkit-scrollbar-thumb {
-      background-color: var(--color-ink-faint);
+    & {
+      &::-webkit-scrollbar {
+        width: 12px;
+      }
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: var(--color-line-heavy);
+        background-clip: content-box;
+        border: 3px solid transparent;
+        border-radius: 9999px;
+      }
+      &:hover::-webkit-scrollbar-thumb {
+        background-color: var(--color-ink-faint);
+      }
     }
   }
 }
