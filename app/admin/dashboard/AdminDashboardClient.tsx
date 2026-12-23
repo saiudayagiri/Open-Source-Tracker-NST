@@ -952,7 +952,7 @@ function StudentsTab() {
   }
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount
-  useEffect(() => { load(); }, []);
+  useEffect(() => { void load(); }, []);
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
