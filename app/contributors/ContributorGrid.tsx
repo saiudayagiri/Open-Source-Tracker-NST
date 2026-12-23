@@ -127,7 +127,7 @@ function RecognitionStar({ recognition }: { recognition?: Recognition }) {
   const kinds = recognition.kinds.map((k) => KIND_LABEL[k]).join(' · ');
 
   return (
-    <span className="relative group/star shrink-0 inline-flex" tabIndex={0}>
+    <span className="relative group/star shrink-0 inline-flex" role="button" tabIndex={0}>
       <StarIcon className="w-3.5 h-3.5 text-brand-600" />
       <span className="sr-only">{kinds}: {recognition.items.map((i) => i.label).join(', ')}</span>
 
